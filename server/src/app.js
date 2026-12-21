@@ -6,18 +6,25 @@ const dashboardRoutes = require('./routes/dashboardRoutes');
 function createApp() {
   const app = express();
 
-  const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  const configuredOrigins = (process.env.CLIENT_URL || '')
     .split(',')
     .map((origin) => origin.trim())
     .filter(Boolean);
+  const allowedOrigins = new Set([
+    'https://client-five-lovat-37.vercel.app',
+    'http://localhost:5173',
+    ...configuredOrigins,
+  ]);
 
   app.use(
     cors({
       origin(origin, callback) {
-        if (!origin || allowedOrigins.includes(origin)) {
+        if (!origin || allowedOrigins.has(origin)) {
           return callback(null, true);
         }
-        return callback(null, true); // allow local dev ports cleanly
+        const error = new Error('Origin not allowed by CORS.');
+        error.status = 403;
+        return callback(error);
       },
       credentials: true,
     })

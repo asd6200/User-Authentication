@@ -1,5 +1,12 @@
 const configuredApiBase = import.meta.env.VITE_API_BASE_URL?.trim();
-const API_BASE = (configuredApiBase || '/api').replace(/\/+$/, '');
+const productionApiBase = 'https://user-authentication-mezp.onrender.com/api';
+const API_BASE = (
+  import.meta.env.PROD
+    ? configuredApiBase?.startsWith('http')
+      ? configuredApiBase
+      : productionApiBase
+    : configuredApiBase || '/api'
+).replace(/\/+$/, '');
 
 let unauthorizedHandler = null;
 
