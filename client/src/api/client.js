@@ -1,4 +1,5 @@
-const API_BASE = '/api';
+const configuredApiBase = import.meta.env.VITE_API_BASE_URL?.trim();
+const API_BASE = (configuredApiBase || '/api').replace(/\/+$/, '');
 
 let unauthorizedHandler = null;
 
